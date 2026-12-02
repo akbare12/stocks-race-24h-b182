@@ -101,7 +101,8 @@ await runBars({
     }
 
     // Pacer: $6 SPYX flips every 45 bars from bar 120 to bar 1226, cash floor $16.
-    if (bar >= nextFlipBar && bar <= PACER_END && filledTrades >= 0) {
+    // Stop flipping once 36 trades have filled; the basket then rides untouched to exit.
+    if (bar >= nextFlipBar && bar <= PACER_END && filledTrades < 36) {
       const symbol = 'SPYX';
       if (state.close(symbol) === null) return [];
       let amount = dollars(6n);
